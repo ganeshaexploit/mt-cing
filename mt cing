@@ -1,0 +1,56 @@
+-- ⚡ Safe Teleport Auto ON/OFF (Roblox Studio Development) ⚡
+-- Teleport CFrame dengan NO DELAY + UI tidak hilang saat respawn
+
+local teleportPoints = {
+    Vector3.new(331.15, 140.38, 828.44),
+    Vector3.new(136.42, 80.38, 355.40),
+    Vector3.new(53.32, 80.38, 28.77),
+    Vector3.new(746.64, 128.38, 355.62),
+    Vector3.new(677.33, 132.38, -764.17),
+    Vector3.new(241.04, 252.38, -469.12),
+    Vector3.new(-505.00, 440.38, -398.52)
+}
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Buat UI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "TeleportUI"
+screenGui.ResetOnSpawn = false  -- ✅ UI tetap ada meskipun respawn
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 200, 0, 100)
+frame.Position = UDim2.new(0, 20, 0.5, -50)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.BorderSizePixel = 0
+
+local toggleBtn = Instance.new("TextButton", frame)
+toggleBtn.Size = UDim2.new(1, -10, 0, 40)
+toggleBtn.Position = UDim2.new(0, 5, 0, 5)
+toggleBtn.Text = "Start Teleport"
+toggleBtn.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+toggleBtn.TextColor3 = Color3.new(1,1,1)
+
+local active = false
+
+toggleBtn.MouseButton1Click:Connect(function()
+    active = not active
+    toggleBtn.Text = active and "Stop Teleport" or "Start Teleport"
+
+    if active then
+        task.spawn(function()
+            while active do
+                local character = player.Character or player.CharacterAdded:Wait()
+                local root = character:WaitForChild("HumanoidRootPart")
+
+                for _, point in ipairs(teleportPoints) do
+                    if not active then break end
+                    root.CFrame = CFrame.new(point)
+                    task.wait(0.1) -- biar tidak freeze, tetap instan
+                end
+            end
+        end)
+    end
+end)
