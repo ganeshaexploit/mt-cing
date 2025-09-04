@@ -1,14 +1,18 @@
 -- ⚡ Safe Teleport Auto ON/OFF (Roblox Studio Development) ⚡
--- Teleport CFrame dengan NO DELAY + UI tidak hilang saat respawn
+-- Teleport CFrame instan + UI tetap ada saat respawn
 
 local teleportPoints = {
-    Vector3.new(331.15, 140.38, 828.44),
-    Vector3.new(136.42, 80.38, 355.40),
-    Vector3.new(53.32, 80.38, 28.77),
-    Vector3.new(746.64, 128.38, 355.62),
-    Vector3.new(677.33, 132.38, -764.17),
-    Vector3.new(241.04, 252.38, -469.12),
-    Vector3.new(-505.00, 440.38, -398.52)
+    Vector3.new(333.13, 140.38, 828.00),
+    Vector3.new(139.16, 80.38, 358.05),
+    Vector3.new(51.74, 80.38, 27.90),
+    Vector3.new(747.00, 128.38, 354.29),
+    Vector3.new(676.22, 132.38, -765.05),
+    Vector3.new(241.97, 252.38, -468.63),
+    Vector3.new(-504.50, 440.38, -399.61),
+    Vector3.new(-1336.10, 424.38, -444.34),
+    Vector3.new(-1836.94, 496.38, -112.46),
+    Vector3.new(-2195.55, 784.38, 985.31),
+    Vector3.new(-1491.23, 1274.62, 1082.06)
 }
 
 local Players = game:GetService("Players")
@@ -17,7 +21,7 @@ local player = Players.LocalPlayer
 -- Buat UI
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "TeleportUI"
-screenGui.ResetOnSpawn = false  -- ✅ UI tetap ada meskipun respawn
+screenGui.ResetOnSpawn = false
 screenGui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame", screenGui)
@@ -47,8 +51,9 @@ toggleBtn.MouseButton1Click:Connect(function()
 
                 for _, point in ipairs(teleportPoints) do
                     if not active then break end
+                    -- Teleport instan tapi aman
                     root.CFrame = CFrame.new(point)
-                    task.wait(0.1) -- biar tidak freeze, tetap instan
+                    task.wait(0.1) -- delay 0.1 detik per checkpoint
                 end
             end
         end)
